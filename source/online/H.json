@@ -1,7 +1,7 @@
 {
   "exportedMediaSourceDataList": {
     "mediaSources": [
-	      {
+      {
         "factoryId": "rss",
         "version": 1,
         "arguments": {
@@ -10,9 +10,9 @@
           "iconUrl": "https://gitee.com/wan0ge/extract-pure-links/raw/Ani_Pages/favicon/nyaa.si_H.png",
           "searchConfig": {
             "searchUrl": "https://sukebei.nyaa.si/?page=rss&q={keyword}&c=0_0&f=0",
-            "filterByEpisodeSort": true,
-            "filterBySubjectName": false
-          }
+            "filterByEpisodeSort": true
+          },
+          "tier": 2
         }
       },
       {
@@ -26,51 +26,66 @@
             "searchUrl": "https://hanime1.me/search?query={keyword}",
             "searchUseOnlyFirstWord": false,
             "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 2,
+            "searchUseSubjectNamesCount": 3,
             "rawBaseUrl": "",
             "requestInterval": 1233,
+            "searchCacheTtl": 7200000,
+            "userAgent": "",
             "subjectFormatId": "indexed",
             "selectorSubjectFormatA": {
               "selectLists": "div.home-rows-videos-wrapper a",
-              "preferShorterName": false
+              "linkTemplate": null,
+              "preferShorterName": true
             },
             "selectorSubjectFormatIndexed": {
               "selectNames": "#home-rows-wrapper > div.content-padding-new > div > div > div > div > a > div.title",
               "selectLinks": "#home-rows-wrapper > div.content-padding-new > div > div > div> div > a",
+              "linkTemplate": null,
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatFlattened": {
               "selectChannelNames": "#video-artist-name",
               "matchChannelName": "",
               "selectEpisodeLists": "#playlist-scroll",
               "selectEpisodesFromList": "div.related-watch-wrap .card-mobile-title",
               "selectEpisodeLinksFromList": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "#playlist-scroll > div.related-watch-wrap .card-mobile-title",
-              "selectEpisodeLinks": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "selectEpisodes": ".desktop-playlist-flex #playlist-scroll h4.video-title > a",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "defaultResolution": "1080P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
             "filterByEpisodeSort": false,
-            "filterBySubjectName": false,
-            "selectMedia":{
-              "distinguishSubjectName":false,
-              "distinguishChannelName":false
-			},
+            "selectMedia": {
+              "distinguishSubjectName": false,
+              "distinguishChannelName": false
+            },
             "matchVideo": {
               "enableNestedUrl": true,
               "matchNestedUrl": "^(?=.*(index))(?=.*(1080|720|480)).*?(m3u8|mp4|vip|xigua\\.php).*",
               "matchVideoUrl": "(?<v>https?:\\/\\/(?:[^\\/]*\\.)?(vdownload|abre-videos|xvideos).*?(1080).*\\.(m3u8|mp4|vip|xigua\\.php)(?:\\?.+)?)",
               "cookies": "quality=1080",
               "addHeadersToVideo": {
-                "referer": "",
-                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                "referer": ""
               }
+            },
+            "autoMatch": {
+              "enabled": true,
+              "searchUseOnlyFirstWord": false,
+              "searchRemoveSpecial": true,
+              "searchUseSubjectNamesCount": 3,
+              "preferShorterName": true,
+              "filterBySubjectName": false,
+              "filterByEpisodeSort": false
             }
-          }
+          },
+          "tier": 4,
+          "channelTiers": {}
         }
       },
       {
@@ -84,51 +99,66 @@
             "searchUrl": "https://hanime1.me/search?query={keyword}",
             "searchUseOnlyFirstWord": false,
             "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 2,
+            "searchUseSubjectNamesCount": 3,
             "rawBaseUrl": "",
             "requestInterval": 1233,
+            "searchCacheTtl": 7200000,
+            "userAgent": "",
             "subjectFormatId": "indexed",
             "selectorSubjectFormatA": {
               "selectLists": "div.home-rows-videos-wrapper a",
-              "preferShorterName": false
+              "linkTemplate": null,
+              "preferShorterName": true
             },
             "selectorSubjectFormatIndexed": {
               "selectNames": "#home-rows-wrapper > div.content-padding-new > div > div > div > div > a > div.title",
               "selectLinks": "#home-rows-wrapper > div.content-padding-new > div > div > div> div > a",
+              "linkTemplate": null,
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatFlattened": {
               "selectChannelNames": "#video-artist-name",
               "matchChannelName": "",
               "selectEpisodeLists": "#playlist-scroll",
               "selectEpisodesFromList": "div.related-watch-wrap .card-mobile-title",
               "selectEpisodeLinksFromList": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "#playlist-scroll > div.related-watch-wrap .card-mobile-title",
-              "selectEpisodeLinks": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "selectEpisodes": ".desktop-playlist-flex #playlist-scroll h4.video-title > a",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "defaultResolution": "720P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
             "filterByEpisodeSort": false,
-            "filterBySubjectName": false,
-            "selectMedia":{
-              "distinguishSubjectName":false,
-              "distinguishChannelName":false
-			},
+            "selectMedia": {
+              "distinguishSubjectName": false,
+              "distinguishChannelName": false
+            },
             "matchVideo": {
               "enableNestedUrl": true,
               "matchNestedUrl": "^(?=.*(index))(?=.*(1080|720|480)).*?(m3u8|mp4|vip|xigua\\.php).*",
               "matchVideoUrl": "(?<v>https?:\\/\\/(?:[^\\/]*\\.)?(vdownload|abre-videos|xvideos).*?(1080|720|480).*\\.(m3u8|mp4|vip|xigua\\.php)(?:\\?.+)?)",
               "cookies": "quality=720",
               "addHeadersToVideo": {
-                "referer": "",
-                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                "referer": ""
               }
+            },
+            "autoMatch": {
+              "enabled": true,
+              "searchUseOnlyFirstWord": false,
+              "searchRemoveSpecial": true,
+              "searchUseSubjectNamesCount": 3,
+              "preferShorterName": true,
+              "filterBySubjectName": false,
+              "filterByEpisodeSort": false
             }
-          }
+          },
+          "tier": 5,
+          "channelTiers": {}
         }
       },
       {
@@ -142,55 +172,68 @@
             "searchUrl": "https://hanimeone.me/search?query={keyword}",
             "searchUseOnlyFirstWord": false,
             "searchRemoveSpecial": true,
-            "searchUseSubjectNamesCount": 2,
+            "searchUseSubjectNamesCount": 3,
             "rawBaseUrl": "",
             "requestInterval": 1233,
+            "searchCacheTtl": 7200000,
+            "userAgent": "",
             "subjectFormatId": "indexed",
             "selectorSubjectFormatA": {
               "selectLists": "div.home-rows-videos-wrapper a",
-              "preferShorterName": false
+              "linkTemplate": null,
+              "preferShorterName": true
             },
             "selectorSubjectFormatIndexed": {
               "selectNames": "#home-rows-wrapper > div.content-padding-new > div > div > div > div > a > div.title",
               "selectLinks": "#home-rows-wrapper > div.content-padding-new > div > div > div> div > a",
+              "linkTemplate": null,
               "preferShorterName": true
             },
-            "channelFormatId": "index-grouped",
+            "channelFormatId": "no-channel",
             "selectorChannelFormatFlattened": {
               "selectChannelNames": "#video-artist-name",
               "matchChannelName": "",
               "selectEpisodeLists": "#playlist-scroll",
               "selectEpisodesFromList": "div.related-watch-wrap .card-mobile-title",
               "selectEpisodeLinksFromList": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "selectorChannelFormatNoChannel": {
-              "selectEpisodes": "#playlist-scroll > div.related-watch-wrap .card-mobile-title",
-              "selectEpisodeLinks": "#playlist-scroll > div.related-watch-wrap > a",
-              "matchEpisodeSortFromName": "(?<ep>(?:SP\\s\\d+|\\d+))"
+              "selectEpisodes": ".desktop-playlist-flex #playlist-scroll h4.video-title > a",
+              "selectEpisodeLinks": "",
+              "matchEpisodeSortFromName": "(?<ep>(?<![^\\s])\\d{1,2}(?:\\.\\d)?\\s*$|(?<=第)\\d{1,3}(?:\\.\\d)?|(?<=[Vv][Oo][Ll]\\.)\\d{1,3}|(?<=#)\\d{1,3})"
             },
             "defaultResolution": "720P",
+            "defaultSubtitleLanguage": "CHS",
+            "onlySupportsPlayers": [],
             "filterByEpisodeSort": false,
-            "filterBySubjectName": false,
-            "selectMedia":{
-              "distinguishSubjectName":false,
-              "distinguishChannelName":false
-			},
+            "selectMedia": {
+              "distinguishSubjectName": false,
+              "distinguishChannelName": false
+            },
             "matchVideo": {
               "enableNestedUrl": true,
               "matchNestedUrl": "^(?=.*(index))(?=.*(1080|720|480)).*?(m3u8|mp4|vip|xigua\\.php).*",
               "matchVideoUrl": "(?<v>https?:\\/\\/(?:[^\\/]*\\.)?(vdownload|abre-videos|xvideos).*?(1080|720|480).*\\.(m3u8|mp4|vip|xigua\\.php)(?:\\?.+)?)",
               "cookies": "quality=720",
               "addHeadersToVideo": {
-                "referer": "",
-                "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
+                "referer": ""
               }
+            },
+            "autoMatch": {
+              "enabled": true,
+              "searchUseOnlyFirstWord": false,
+              "searchRemoveSpecial": true,
+              "searchUseSubjectNamesCount": 3,
+              "preferShorterName": true,
+              "filterBySubjectName": false,
+              "filterByEpisodeSort": false
             }
-          }
+          },
+          "tier": 5,
+          "channelTiers": {}
         }
       }
     ]
   }
 }
-
-
